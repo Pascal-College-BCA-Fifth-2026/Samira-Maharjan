@@ -1,0 +1,114 @@
+@* @page "{id:int}"
+@model MovieManager.Pages.Characters.EditModel
+
+<h2>Edit Character</h2>
+
+<form method="post">
+
+    <input type="hidden" asp-for="Character.ID" />
+
+    <div>
+        <label>Movie</label><br />
+        <select asp-for="Character.MovieID" asp-items="Model.MovieList"></select>
+    </div>
+
+    <br />
+
+    <div>
+        <label>Actor</label><br />
+        <select asp-for="Character.ActorID" asp-items="Model.ActorList"></select>
+    </div>
+
+    <br />
+
+    <div>
+        <label>Character Name</label><br />
+        <input asp-for="Character.CharacterName" />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Pay</label><br />
+        <input asp-for="Character.Pay" />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Screentime</label><br />
+        <input asp-for="Character.Screentime" />
+    </div>
+
+    <br />
+
+    <button type="submit">Update Character</button>
+
+</form> *@
+
+
+@page "{id:int}"
+@model MovieManager.Pages.Characters.EditModel
+
+@{
+    ViewData["Title"] = "Edit Character";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">✏️ Edit Character</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <input type="hidden" asp-for="Character.ID"/>
+
+                <div class="mb-3">
+                    <label class="form-label">Movie</label>
+                    <select asp-for="Character.MovieID"
+                            asp-items="Model.MovieList"
+                            class="form-select"></select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Actor</label>
+                    <select asp-for="Character.ActorID"
+                            asp-items="Model.ActorList"
+                            class="form-select"></select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Character.CharacterName" class="form-label"></label>
+                    <input asp-for="Character.CharacterName" class="form-control"/>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Character.Pay" class="form-label"></label>
+                    <input asp-for="Character.Pay" class="form-control"/>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Character.Screentime" class="form-label"></label>
+                    <input asp-for="Character.Screentime" class="form-control"/>
+                </div>
+
+                <button class="btn btn-primary">
+                    💾 Update Character
+                </button>
+
+                <a asp-page="/Index" class="btn btn-secondary">
+                    ← Dashboard
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

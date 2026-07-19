@@ -1,0 +1,74 @@
+@page
+@model MovieManager.Pages.Actors.CreateModel
+
+@{
+    ViewData["Title"] = "Add Actor";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">👤 Add New Actor</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label asp-for="Actor.Name" class="form-label"></label>
+                    <input asp-for="Actor.Name" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Actor.DateOfBirth" class="form-label"></label>
+                    <input asp-for="Actor.DateOfBirth" type="date" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Actor.BirthCity" class="form-label"></label>
+                    <input asp-for="Actor.BirthCity" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Actor.BirthCountry" class="form-label"></label>
+                    <input asp-for="Actor.BirthCountry" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Actor.Height" class="form-label"></label>
+                    <input asp-for="Actor.Height" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Actor.Gender" class="form-label"></label>
+                    <input asp-for="Actor.Gender" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Actor.NetWorth" class="form-label"></label>
+                    <input asp-for="Actor.NetWorth" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Actor.Biography" class="form-label"></label>
+                    <textarea asp-for="Actor.Biography" rows="4" class="form-control"></textarea>
+                </div>
+
+                <button class="btn btn-success">
+                    💾 Save Actor
+                </button>
+
+                <a asp-page="/Index" class="btn btn-secondary">
+                    ← Dashboard
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

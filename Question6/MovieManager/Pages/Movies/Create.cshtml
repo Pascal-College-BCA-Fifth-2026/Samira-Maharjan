@@ -1,0 +1,74 @@
+@page
+@model MovieManager.Pages.Movies.CreateModel
+
+@{
+    ViewData["Title"] = "Add Movie";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">🎬 Add New Movie</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label asp-for="Movie.Title" class="form-label"></label>
+                    <input asp-for="Movie.Title" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Movie.Rating" class="form-label"></label>
+                    <input asp-for="Movie.Rating" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Movie.Budget" class="form-label"></label>
+                    <input asp-for="Movie.Budget" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Movie.Gross" class="form-label"></label>
+                    <input asp-for="Movie.Gross" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Movie.ReleaseDate" class="form-label"></label>
+                    <input asp-for="Movie.ReleaseDate" type="date" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Movie.Genre" class="form-label"></label>
+                    <input asp-for="Movie.Genre" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Movie.Runtime" class="form-label"></label>
+                    <input asp-for="Movie.Runtime" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Movie.Summary" class="form-label"></label>
+                    <textarea asp-for="Movie.Summary" rows="4" class="form-control"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    💾 Save Movie
+                </button>
+
+                <a asp-page="/Index" class="btn btn-secondary">
+                    ← Dashboard
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

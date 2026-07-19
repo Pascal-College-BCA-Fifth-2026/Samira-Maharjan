@@ -1,0 +1,67 @@
+@page
+@model MovieManager.Pages.Characters.CreateModel
+
+@{
+    ViewData["Title"] = "Add Character";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning">
+            <h3 class="mb-0">🎭 Add Character</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Movie</label>
+                    <select asp-for="Character.MovieID"
+                            asp-items="Model.MovieList"
+                            class="form-select">
+                        <option value="">Select Movie</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Actor</label>
+                    <select asp-for="Character.ActorID"
+                            asp-items="Model.ActorList"
+                            class="form-select">
+                        <option value="">Select Actor</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Character.CharacterName" class="form-label"></label>
+                    <input asp-for="Character.CharacterName" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Character.Pay" class="form-label"></label>
+                    <input asp-for="Character.Pay" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Character.Screentime" class="form-label"></label>
+                    <input asp-for="Character.Screentime" class="form-control" />
+                </div>
+
+                <button class="btn btn-success">
+                    💾 Save Character
+                </button>
+
+                <a asp-page="/Index" class="btn btn-secondary">
+                    ← Dashboard
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

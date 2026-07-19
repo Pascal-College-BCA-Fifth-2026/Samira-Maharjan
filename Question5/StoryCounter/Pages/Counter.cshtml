@@ -1,0 +1,32 @@
+@page
+@model CounterModel
+
+<h2>Story Counter</h2>
+
+<form method="post">
+
+    <textarea asp-for="Story"
+              rows="15"
+              cols="100">
+    </textarea>
+
+    <br /><br />
+
+    <button type="submit">Count</button>
+
+</form>
+
+@if (Model.IsCalculated)
+{
+    <hr />
+
+    <p><strong>Number of characters:</strong> @Model.CharacterCount</p>
+
+    <p><strong>Number of words:</strong> @Model.WordCount</p>
+
+    <p><strong>Number of sentences:</strong> @Model.SentenceCount</p>
+
+    <p><strong>Number of vowels:</strong> @Model.VowelCount</p>
+
+    <p><strong>Number of special characters:</strong> @Model.SpecialCharacterCount</p>
+}

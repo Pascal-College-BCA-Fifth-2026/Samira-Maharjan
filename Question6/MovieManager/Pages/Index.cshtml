@@ -1,0 +1,194 @@
+﻿@page
+@model MovieManager.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Movie Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h1 class="display-4 text-center fw-bold text-primary mb-4">
+        🎬 Movie Manager Dashboard
+    </h1>
+
+    <div class="text-center mb-5">
+
+        <a asp-page="/Movies/Create" class="btn btn-primary me-2">
+            ➕ Add Movie
+        </a>
+
+        <a asp-page="/Actors/Create" class="btn btn-success me-2">
+            👤 Add Actor
+        </a>
+
+        <a asp-page="/Characters/Create" class="btn btn-warning text-dark">
+            🎭 Add Character
+        </a>
+
+    </div>
+
+    <!-- Top Flop Movies -->
+
+    <div class="card shadow mb-5">
+
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0">📉 Top 10 Flop Movies</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-striped table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Movie</th>
+                        <th>Gross</th>
+                        <th>Budget</th>
+                        <th>Rating</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                @foreach (var movie in Model.FlopMovies)
+                {
+                    <tr>
+
+                        <td>@movie.Title</td>
+
+                        <td>@movie.Gross.ToString("C")</td>
+
+                        <td>@movie.Budget.ToString("C")</td>
+
+                        <td>@movie.Rating ⭐</td>
+
+                    </tr>
+                }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Highest Paid Actors -->
+
+    <div class="card shadow mb-5">
+
+        <div class="card-header bg-success text-white">
+            <h4 class="mb-0">💰 Top 5 Highest Paid Actors</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-striped table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Actor</th>
+                        <th>Character</th>
+                        <th>Movie</th>
+                        <th>Pay</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                @foreach (var item in Model.HighestPaidActors)
+                {
+                    <tr>
+
+                        <td>@item.Actor?.Name</td>
+
+                        <td>@item.CharacterName</td>
+
+                        <td>@item.Movie?.Title</td>
+
+                        <td>@item.Pay.ToString("C")</td>
+
+                    </tr>
+                }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Manage Characters -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">🎭 Manage Characters</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Character</th>
+                        <th>Movie</th>
+                        <th>Actor</th>
+                        <th>Pay</th>
+                        <th>Screentime</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                @foreach (var character in Model.AllCharacters)
+                {
+                    <tr>
+
+                        <td>@character.CharacterName</td>
+
+                        <td>@character.Movie?.Title</td>
+
+                        <td>@character.Actor?.Name</td>
+
+                        <td>@character.Pay.ToString("C")</td>
+
+                        <td>@character.Screentime min</td>
+
+                        <td>
+
+                            <a asp-page="/Characters/Edit"
+                               asp-route-id="@character.ID"
+                               class="btn btn-warning btn-sm">
+
+                                ✏️ Edit
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
